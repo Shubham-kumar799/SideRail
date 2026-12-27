@@ -53,7 +53,7 @@ final class HotKeyManager {
     private var eventTap: CFMachPort?
     private var eventTapSource: CFRunLoopSource?
     private var globalKeyMonitor: Any?
-    private var wakeRetryTask: Task<Void, Never>?
+    private var wakeRetryWorkItems: [DispatchWorkItem] = []
     private var toggleShortcut: HotKeyShortcut? = .defaultToggleSidebar
     private var isSuspended = false
     private var lastTriggeredTime: CFAbsoluteTime = 0
@@ -68,7 +68,8 @@ final class HotKeyManager {
     }
 
     deinit {
-        wakeRetryTask?.cancel()
+        wakeRetryWorkItems.forEach { $0.cancel() }
+        wakeRetryWorkItems.removeAll()
         unregisterAll()
         if let eventHandlerRef {
             RemoveEventHandler(eventHandlerRef)
@@ -121,23 +122,22 @@ final class HotKeyManager {
             }
             return
         }
-        wakeRetryTask?.cancel()
+        wakeRetryWorkItems.forEach { $0.cancel() }
+        wakeRetryWorkItems.removeAll()
         guard !isSuspended, let shortcut = toggleShortcut, shortcut.isValid else {
             return
         }
         // Always tear down and recreate Carbon hotkey + CGEventTap after sleep/wake
         // so stale zombie taps never silently drop global shortcuts.
         registerAll()
-        wakeRetryTask = Task { [weak self] in
-            for delayNs in [UInt64(800_000_000), UInt64(2_500_000_000)] {
-                try? await Task.sleep(nanoseconds: delayNs)
-                guard !Task.isCancelled else { return }
-                await MainActor.run {
-                    guard let self, !self.isSuspended,
-                          let current = self.toggleShortcut, current.isValid else { return }
-                    self.registerAll()
-                }
+        for delay in [0.8, 2.5] {
+            let item = DispatchWorkItem { [weak self] in
+                guard let self, !self.isSuspended,
+                      let current = self.toggleShortcut, current.isValid else { return }
+                self.registerAll()
             }
+            wakeRetryWorkItems.append(item)
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: item)
         }
     }
 

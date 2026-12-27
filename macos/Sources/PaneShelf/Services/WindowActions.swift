@@ -21,8 +21,8 @@ private struct FocusRequest: Sendable {
 
 @MainActor
 enum WindowActions {
-    private static let focusQueue = DispatchQueue(label: "com.paneshelf.window-focus", qos: .userInteractive)
-    private static let generationLock = OSAllocatedUnfairLock<UInt64>(initialState: 0)
+    private nonisolated static let focusQueue = DispatchQueue(label: "com.paneshelf.window-focus", qos: .userInteractive)
+    private nonisolated static let generationLock = OSAllocatedUnfairLock<UInt64>(initialState: 0)
 
     private nonisolated static func nextGeneration() -> UInt64 {
         generationLock.withLock { value in

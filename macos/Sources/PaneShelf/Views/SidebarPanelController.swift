@@ -493,25 +493,26 @@ final class SidebarPanelController {
         menuObservers = [beginMenuObserver, endMenuObserver]
 
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            MainActor.assumeIsolated {
+            let shouldConsume: Bool = MainActor.assumeIsolated {
                 guard let self, let panel = self.sidebarPanel else {
-                    return event
+                    return false
                 }
                 let targetWindow = event.window ?? NSApp.keyWindow
                 let isPanel = (targetWindow === panel && panel.isKeyWindow)
                 let isAttachedSheet = (targetWindow?.sheetParent === panel && targetWindow?.isKeyWindow == true)
                 guard isPanel || isAttachedSheet else {
-                    return event
+                    return false
                 }
                 self.lastPanelInteractionAt = Date()
                 if let activeWindow = targetWindow, self.handleTextEditShortcut(event, in: activeWindow) {
-                    return nil
+                    return true
                 }
                 guard isPanel && panel.attachedSheet == nil else {
-                    return event
+                    return false
                 }
-                return self.handleKeyDown(event) ? nil : event
+                return self.handleKeyDown(event)
             }
+            return shouldConsume ? nil : event
         }
 
         localInteractionMonitor = NSEvent.addLocalMonitorForEvents(
@@ -519,7 +520,7 @@ final class SidebarPanelController {
         ) { [weak self] event in
             MainActor.assumeIsolated {
                 guard let self, let panel = self.sidebarPanel, self.isSidebarVisible else {
-                    return event
+                    return
                 }
                 let isPanelEvent = event.window === panel || event.window?.sheetParent === panel
                 if isPanelEvent || (event.type == .keyDown && (panel.isKeyWindow || panel.attachedSheet?.isKeyWindow == true)) {
@@ -530,8 +531,8 @@ final class SidebarPanelController {
                         HoverCoordinator.shared.update(in: panel)
                     }
                 }
-                return event
             }
+            return event
         }
 
         outsideClickMonitor = NSEvent.addGlobalMonitorForEvents(

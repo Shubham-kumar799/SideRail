@@ -1,4 +1,4 @@
-import type { DemoShelf } from '../data/siderailData'
+import type { DemoShelf } from '../data/spacerailData'
 
 export function SidebarEdgeIcon({ edge }: { edge: 'left' | 'right' }) {
   return (

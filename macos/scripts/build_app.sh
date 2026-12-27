@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-APP_NAME="SideRail"
+APP_NAME="SpaceRail"
 BUILD_CONFIG="release"
 DO_INSTALL=false
 DO_DMG=false
@@ -25,8 +25,8 @@ Options:
   --build <num>      Stamp CFBundleVersion (e.g. 42)
   --sign <identity>  Sign with a specific codesigning identity (name or SHA-1)
   --adhoc            Force ad-hoc signing (-)
-  --install          Install SideRail.app into /Applications
-  --dmg              Create dist/SideRail.dmg with Applications symlink
+  --install          Install SpaceRail.app into /Applications
+  --dmg              Create dist/SpaceRail.dmg with Applications symlink
   --run              Launch the built app after packaging
   -h, --help         Show this help message
 EOF
@@ -95,7 +95,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
-    echo "Error: SideRail must be built on macOS (Darwin)." >&2
+    echo "Error: SpaceRail must be built on macOS (Darwin)." >&2
     exit 1
 fi
 

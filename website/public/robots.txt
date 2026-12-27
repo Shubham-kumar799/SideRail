@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://siderail.skumar799874.workers.dev/sitemap.xml
+Sitemap: https://spacerail.skumar799874.workers.dev/sitemap.xml

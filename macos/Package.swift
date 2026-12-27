@@ -2,34 +2,34 @@
 import PackageDescription
 
 let package = Package(
-    name: "SideRail",
+    name: "SpaceRail",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .executable(name: "SideRail", targets: ["SideRail"]),
-        .library(name: "SideRailCore", targets: ["SideRailCore"])
+        .executable(name: "SpaceRail", targets: ["SpaceRail"]),
+        .library(name: "SpaceRailCore", targets: ["SpaceRailCore"])
     ],
     dependencies: [
         .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0")
     ],
     targets: [
         .target(
-            name: "SideRailCore",
-            path: "Sources/SideRailCore"
+            name: "SpaceRailCore",
+            path: "Sources/SpaceRailCore"
         ),
         .executableTarget(
-            name: "SideRail",
+            name: "SpaceRail",
             dependencies: [
-                "SideRailCore",
+                "SpaceRailCore",
                 .product(name: "Sparkle", package: "Sparkle")
             ],
-            path: "Sources/SideRail"
+            path: "Sources/SpaceRail"
         ),
         .testTarget(
-            name: "SideRailCoreTests",
-            dependencies: ["SideRailCore"],
-            path: "Tests/SideRailCoreTests"
+            name: "SpaceRailCoreTests",
+            dependencies: ["SpaceRailCore"],
+            path: "Tests/SpaceRailCoreTests"
         )
     ]
 )

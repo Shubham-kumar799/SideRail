@@ -1,6 +1,6 @@
-# SideRail
+# SpaceRail
 
-**SideRail** is a lightweight, native macOS All-Spaces window and workspace manager inspired by WindowShelf. Built purely with Swift, SwiftUI, AppKit, the macOS Accessibility API, ScreenCaptureKit, a dynamic SkyLight Space bridge, and `CGEventTap` + Carbon global hotkeys — no Electron, no Dock icon clutter, no persistent screen overlays.
+**SpaceRail** is a lightweight, native macOS All-Spaces window and workspace manager inspired by WindowShelf. Built purely with Swift, SwiftUI, AppKit, the macOS Accessibility API, ScreenCaptureKit, a dynamic SkyLight Space bridge, and `CGEventTap` + Carbon global hotkeys — no Electron, no Dock icon clutter, no persistent screen overlays.
 
 ## Features
 
@@ -27,7 +27,7 @@
 - **Native Polish & Keyboard Workflow**
   - **System / Light / Dark** appearance (driven synchronously via AppKit `NSAppearance` to prevent mixed light/dark states), **Compact / Comfortable** row density, 12 accent colors, live multi-token search (matching custom aliases, window titles, and app names), standard text-editing shortcuts (`⌘A`/`C`/`X`/`V`/`Z`/`⇧⌘Z`) inside Search and sheets, `.activeAlways` AppKit hover tracking so hover controls work even while the non-activating panel is inactive, and Launch at Login (`SMAppService`).
 
-> **Scope & Removed Features:** Window **tiling / stacking**, window **minimizing**, **Focus Mode**, and **Show Desktop** were intentionally removed. SideRail focuses on organizing and jumping between macOS Spaces and full-screen windows rather than resizing or minimizing them.
+> **Scope & Removed Features:** Window **tiling / stacking**, window **minimizing**, **Focus Mode**, and **Show Desktop** were intentionally removed. SpaceRail focuses on organizing and jumping between macOS Spaces and full-screen windows rather than resizing or minimizing them.
 
 ## Keyboard Shortcuts
 
@@ -41,12 +41,12 @@
 | `⌘A` / `⌘C` / `⌘X` / `⌘V` | Select All / Copy / Cut / Paste in Search and sheets |
 | `⌘Z` / `⇧⌘Z` | Undo / Redo in Search and sheets |
 | `⌘,` | Open Settings |
-| `⌘Q` | Quit SideRail |
+| `⌘Q` | Quit SpaceRail |
 
 ## Architecture
 
 ```
-SideRail/
+SpaceRail/
 ├── .github/workflows/build-macos.yml   # GitHub Actions CI on macos-15 (scoped to macos/**)
 ├── macos/                              # Native macOS app (Swift Package)
 │   ├── Package.swift                   # Swift 5.9, macOS 14+
@@ -55,8 +55,8 @@ SideRail/
 │   │   ├── build_app.sh                # Build (native or universal), icon gen, bundle, Xcode/ad-hoc sign, DMG/install
 │   │   └── generate_icon.swift         # CoreGraphics/AppKit .icns generator
 │   ├── Sources/
-│   │   ├── SideRailCore/              # Pure-Foundation core (geometry, shelf store, aliases, filter, keyboard nav)
-│   │   └── SideRail/                  # Native AppKit + SwiftUI menu bar app
+│   │   ├── SpaceRailCore/              # Pure-Foundation core (geometry, shelf store, aliases, filter, keyboard nav)
+│   │   └── SpaceRail/                  # Native AppKit + SwiftUI menu bar app
 │   │       ├── main.swift
 │   │       ├── AppDelegate.swift
 │   │       ├── Models/
@@ -76,7 +76,7 @@ SideRail/
 │   │           ├── SettingsView.swift
 │   │           └── ...
 │   └── Tests/
-│       └── SideRailCoreTests/         # XCTest unit tests for core logic
+│       └── SpaceRailCoreTests/         # XCTest unit tests for core logic
 └── website/                            # Vite + React + TypeScript static site (Cloudflare Pages)
 ```
 
@@ -93,7 +93,7 @@ swift test
 # 2. Build, bundle, sign, install to /Applications, and launch
 ./scripts/build_app.sh --install --run
 
-# Optional: build a universal binary (arm64 + x86_64) and DMG (macos/dist/SideRail.dmg)
+# Optional: build a universal binary (arm64 + x86_64) and DMG (macos/dist/SpaceRail.dmg)
 ./scripts/build_app.sh --universal --dmg
 
 # Optional: debug build
@@ -106,7 +106,7 @@ swift test
 
 **Signing behavior:** On local builds (when `CI` is unset), `macos/scripts/build_app.sh` automatically detects your **Developer ID Application** or **Apple Development** certificate from Xcode's keychain so rebuilds preserve Accessibility permissions and avoid Gatekeeper warnings. When no certificate is available (or in CI), it falls back to ad-hoc signing (`-`).
 
-> **Note:** Pushing changes under `macos/` to GitHub triggers `.github/workflows/build-macos.yml` on `macos-15`, which runs `swift test`, builds the universal app bundle and `SideRail.dmg`, and uploads both as workflow artifacts.
+> **Note:** Pushing changes under `macos/` to GitHub triggers `.github/workflows/build-macos.yml` on `macos-15`, which runs `swift test`, builds the universal app bundle and `SpaceRail.dmg`, and uploads both as workflow artifacts.
 
 ## Website
 
@@ -126,8 +126,8 @@ npm run build    # Build static output into website/dist/
 
 ## Permissions Setup
 
-1. **Accessibility (Required)** — On first launch, click **Grant…** in the sidebar banner or **Settings → Permissions & About**, and enable **SideRail** in **System Settings → Privacy & Security → Accessibility** (on macOS 27, look under **Device Control / System & App Protection Override**).
-   > Certificate-signed local builds keep Accessibility permission across rebuilds. Ad-hoc signed builds change code signature on every rebuild, so macOS may ask you to toggle permission off and back on once after replacing `/Applications/SideRail.app`.
+1. **Accessibility (Required)** — On first launch, click **Grant…** in the sidebar banner or **Settings → Permissions & About**, and enable **SpaceRail** in **System Settings → Privacy & Security → Accessibility** (on macOS 27, look under **Device Control / System & App Protection Override**).
+   > Certificate-signed local builds keep Accessibility permission across rebuilds. Ad-hoc signed builds change code signature on every rebuild, so macOS may ask you to toggle permission off and back on once after replacing `/Applications/SpaceRail.app`.
 2. **Screen Recording (Optional)** — Only needed if you enable **Show live window preview thumbnails** in **Settings → Appearance** (also provides instant window titles on unvisited Spaces).
 
 ## License

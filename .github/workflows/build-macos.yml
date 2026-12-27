@@ -29,24 +29,24 @@ jobs:
       - name: Run core unit tests
         run: swift test
 
-      - name: Build SideRail.app and DMG
+      - name: Build SpaceRail.app and DMG
         run: |
           chmod +x scripts/build_app.sh
           ./scripts/build_app.sh --universal --dmg
 
-      - name: Zip SideRail.app
+      - name: Zip SpaceRail.app
         run: |
           cd dist
-          ditto -c -k --sequesterRsrc --keepParent SideRail.app SideRail-macOS.zip
+          ditto -c -k --sequesterRsrc --keepParent SpaceRail.app SpaceRail-macOS.zip
 
-      - name: Upload SideRail.dmg artifact
+      - name: Upload SpaceRail.dmg artifact
         uses: actions/upload-artifact@v7
         with:
-          name: SideRail-DMG
-          path: macos/dist/SideRail.dmg
+          name: SpaceRail-DMG
+          path: macos/dist/SpaceRail.dmg
 
-      - name: Upload SideRail.app zip artifact
+      - name: Upload SpaceRail.app zip artifact
         uses: actions/upload-artifact@v7
         with:
-          name: SideRail-App
-          path: macos/dist/SideRail-macOS.zip
+          name: SpaceRail-App
+          path: macos/dist/SpaceRail-macOS.zip

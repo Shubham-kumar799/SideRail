@@ -15,11 +15,11 @@ import {
   REPO_URL,
   SHORTCUTS,
   type FeatureItem,
-} from './data/siderailData'
+} from './data/spacerailData'
 import './App.css'
 
 const BUILD_COMMAND = `git clone ${REPO_URL}.git
-cd SideRail/macos
+cd SpaceRail/macos
 ./scripts/build_app.sh --install --run`
 
 function FeatureIcon({ icon }: { icon: FeatureItem['icon'] }) {
@@ -121,7 +121,7 @@ function App() {
           <a href="#" className="ed-brand">
             <AppIcon size={26} />
             <span className="ed-brand-name">
-              Side<span className="ed-brand-rail">Rail</span>
+              Space<span className="ed-brand-rail">Rail</span>
             </span>
             <span className="ed-version-pill">v1.0.0</span>
           </a>
@@ -290,7 +290,7 @@ function App() {
               <span className="ed-tag">Recommended</span>
               <h3>Direct Download</h3>
               <p>
-                Download <code>SideRail.dmg</code>, drag SideRail into your Applications
+                Download <code>SpaceRail.dmg</code>, drag SpaceRail into your Applications
                 folder, and allow Accessibility access when prompted.
               </p>
               <ul className="ed-list">
@@ -299,7 +299,7 @@ function App() {
                 <li>Lives quietly in your menu bar with Launch at Login</li>
                 <li>Checks for updates automatically in the background</li>
                 <li>
-                  First launch tip: right-click SideRail → Open to bypass the macOS
+                  First launch tip: right-click SpaceRail → Open to bypass the macOS
                   security prompt
                 </li>
               </ul>
@@ -313,7 +313,7 @@ function App() {
               <span className="ed-tag ed-tag--muted">From Source</span>
               <h3>Build &amp; Install Locally</h3>
               <p>
-                Prefer to build SideRail yourself? Clone the repository and run the
+                Prefer to build SpaceRail yourself? Clone the repository and run the
                 install script in Terminal.
               </p>
               <div className="ed-terminal">
@@ -438,7 +438,7 @@ function App() {
                 <h3>Send an Email</h3>
                 <p>
                   Opens your mail app with subject{' '}
-                  <code>SideRail: Feature Request</code>.
+                  <code>SpaceRail: Feature Request</code>.
                 </p>
                 <div className="ed-contact-actions">
                   <a className="ed-btn ed-btn--ink ed-btn--sm" href={CONTACT_MAILTO}>
@@ -463,7 +463,7 @@ function App() {
           <div className="ed-footer-brand">
             <AppIcon size={22} />
             <span className="ed-brand-name">
-              Side<span className="ed-brand-rail">Rail</span>
+              Space<span className="ed-brand-rail">Rail</span>
             </span>
             <span className="ed-footer-meta">· MIT License · Native macOS</span>
           </div>

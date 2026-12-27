@@ -1,6 +1,11 @@
 export const REPO_URL = 'https://github.com/Shubham-kumar799/SideRail'
 export const RELEASES_URL = `${REPO_URL}/releases/latest`
 export const ISSUES_URL = `${REPO_URL}/issues`
+export const FEATURE_REQUEST_URL = `${REPO_URL}/issues/new?labels=enhancement&title=%5BFeature%5D+`
+export const BUG_REPORT_URL = `${REPO_URL}/issues/new?labels=bug&title=%5BBug%5D+`
+export const CONTACT_EMAIL = 'skumar799874@gmail.com'
+export const CONTACT_MAILTO =
+  'mailto:skumar799874@gmail.com?subject=SideRail%3A%20Feature%20Request'
 
 export interface AccentPreset {
   id: string
@@ -128,14 +133,14 @@ export const DEMO_WINDOWS: DemoWindow[] = [
     appName: 'Safari',
     appBadge: 'Sf',
     appColor: '#0EA5E9',
-    title: 'Apple Developer — ScreenCaptureKit Reference',
+    title: 'Apple — macOS Spaces & Mission Control Guide',
     space: 'Desktop 2',
-    previewHeadline: 'developer.apple.com/documentation/screencapturekit',
+    previewHeadline: 'support.apple.com/guide/mac-help/work-in-multiple-spaces',
     previewLines: [
-      'SCScreenshotManager.captureImage(contentFilter:configuration:)',
-      'Opt-in live window thumbnails gated by',
-      'CGPreflightScreenCaptureAccess().',
-      'No Screen Recording prompt on first launch.',
+      'Organize open app windows across multiple desktops',
+      'Switch cleanly between full-screen apps and workspaces',
+      'Use keyboard shortcuts or trackpad gestures to jump',
+      'Keep related windows grouped together in SideRail',
     ],
   },
   {
@@ -190,35 +195,35 @@ export const FEATURES: FeatureItem[] = [
     id: 'shelves',
     title: 'Custom Project Shelves',
     description:
-      'Group windows across apps into color-coded shelves with SF Symbols icons. Drag to assign or reorder, collapse sections, and keep assignments across relaunches.',
+      'Group windows from any app into color-coded shelves with custom icons. Drag to organize or reorder, collapse sections, and keep your setup every time you reopen the app.',
     icon: 'shelves',
   },
   {
     id: 'sidebar',
-    title: 'Non-Activating Edge Sidebar',
+    title: 'Slide-Out Edge Sidebar',
     description:
-      'Docks full-height to the left or right edge above full-screen windows. Toggle edge-hover reveal on or off, set your own toggle shortcut, and configure auto-hide delay (2s default) or pin it open.',
+      'Slides smoothly from the left or right edge of your screen — even over full-screen apps — without stealing focus. Reveal it by hovering at the edge, pressing your shortcut, or pinning it open.',
     icon: 'sidebar',
   },
   {
     id: 'rename',
     title: 'Custom Window Renaming',
     description:
-      'Tell identical IDE or Terminal windows apart in a glance. Give any window a searchable custom alias via hover or right-click, with one-click reset to the original title.',
+      'Tell identical browser, document, or editor windows apart at a glance. Give any window a custom name you can search for, and reset it back to the original title anytime.',
     icon: 'rename',
   },
   {
     id: 'thumbnails',
     title: 'Optional Live Thumbnails',
     description:
-      'Powered by ScreenCaptureKit and gated cleanly behind CGPreflightScreenCaptureAccess(). Off by default so you never see a Screen Recording prompt unless you opt in.',
+      "Preview what's inside each window right in the sidebar. Live thumbnails are off by default, so you'll never see a Screen Recording permission prompt unless you choose to turn them on.",
     icon: 'thumbnails',
   },
   {
     id: 'swift',
-    title: '100% Native Swift',
+    title: 'Fast, Native & Private',
     description:
-      'Pure Swift, SwiftUI, AppKit, Accessibility API, and a dynamic SkyLight Space bridge. No Electron, no Dock icon clutter, no telemetry, and full sleep/wake recovery.',
+      'Built specifically for macOS so it feels instant and uses almost no memory. No Dock clutter, no accounts, no tracking, and it keeps working smoothly after your Mac wakes from sleep.',
     icon: 'swift',
   },
 ]
@@ -237,4 +242,37 @@ export const SHORTCUTS: ShortcutItem[] = [
   { keys: ['Esc'], action: 'Clear / dismiss', detail: 'Clear search query or tuck away auto-hide sidebar' },
   { keys: ['⌘', ','], action: 'Open Settings', detail: 'Configure edge, density, accent, and auto-hide delay' },
   { keys: ['⌘', 'Q'], action: 'Quit SideRail', detail: 'Cleanly exit from the sidebar or menu bar' },
+]
+
+export interface FAQItem {
+  question: string
+  answer: string
+}
+
+export const FAQS: FAQItem[] = [
+  {
+    question: 'Does SideRail collect any data or window titles?',
+    answer:
+      'No. SideRail runs 100% locally on your Mac with no tracking, no analytics, and no account required. Your shelves, custom window names, and settings never leave your Mac.',
+  },
+  {
+    question: 'Does it work on both Apple Silicon and Intel Macs?',
+    answer:
+      'Yes. Every release works natively on both Apple Silicon (M1–M4) and Intel Macs running macOS 14 (Sonoma) or newer.',
+  },
+  {
+    question: 'Why does macOS show a security warning on first launch?',
+    answer:
+      "SideRail is a free open-source app and isn't currently notarized with a paid Apple Developer account. Right-click SideRail in Applications and click Open on first launch — macOS will remember your choice after that.",
+  },
+  {
+    question: 'How do updates work?',
+    answer:
+      'SideRail checks for updates automatically in the background and notifies you when a new version is ready. You can also check manually anytime from the menu bar or Settings.',
+  },
+  {
+    question: 'Does SideRail tile or resize my windows?',
+    answer:
+      'No. SideRail is intentionally focused on organizing and jumping between macOS Spaces and full-screen windows — leaving window sizing and tiling to macOS or your preferred tiler.',
+  },
 ]

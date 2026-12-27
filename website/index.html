@@ -2,13 +2,113 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SideRail — macOS Window &amp; Shelf Sidebar</title>
     <meta
       name="description"
-      content="SideRail is a lightweight, native macOS All-Spaces window and shelf manager. Built purely with Swift, SwiftUI, and AppKit — zero Electron, zero telemetry."
+      content="SideRail is a lightweight macOS sidebar that organizes all your open windows across Spaces and full-screen apps into clean project shelves — fast, private, and free."
     />
-    <title>SideRail — Native macOS All-Spaces Window &amp; Shelf Manager</title>
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f6f4ee" />
+    <link rel="canonical" href="https://siderail.skumar799874.workers.dev/" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SideRail" />
+    <meta property="og:url" content="https://siderail.skumar799874.workers.dev/" />
+    <meta property="og:title" content="SideRail — macOS Window &amp; Shelf Sidebar" />
+    <meta
+      property="og:description"
+      content="SideRail is a lightweight macOS sidebar that organizes all your open windows across Spaces and full-screen apps into clean project shelves — fast, private, and free."
+    />
+    <meta property="og:image" content="https://siderail.skumar799874.workers.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SideRail — Keep every window on a quiet rail." />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SideRail — macOS Window &amp; Shelf Sidebar" />
+    <meta
+      name="twitter:description"
+      content="SideRail is a lightweight macOS sidebar that organizes all your open windows across Spaces and full-screen apps into clean project shelves — fast, private, and free."
+    />
+    <meta name="twitter:image" content="https://siderail.skumar799874.workers.dev/og-image.png" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "SideRail",
+            "operatingSystem": "macOS 14.0+",
+            "applicationCategory": "UtilitiesApplication",
+            "softwareVersion": "1.0.0",
+            "url": "https://siderail.skumar799874.workers.dev/",
+            "downloadUrl": "https://github.com/Shubham-kumar799/SideRail/releases/latest",
+            "license": "https://opensource.org/licenses/MIT",
+            "image": "https://siderail.skumar799874.workers.dev/og-image.png",
+            "description": "SideRail is a lightweight macOS sidebar that organizes all your open windows across Spaces and full-screen apps into clean project shelves — fast, private, and free.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does SideRail collect any data or window titles?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. SideRail runs 100% locally on your Mac with no tracking, no analytics, and no account required. Your shelves, custom window names, and settings never leave your Mac."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it work on both Apple Silicon and Intel Macs?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every release works natively on both Apple Silicon (M1–M4) and Intel Macs running macOS 14 (Sonoma) or newer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does macOS show a security warning on first launch?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SideRail is a free open-source app and isn't currently notarized with a paid Apple Developer account. Right-click SideRail in Applications and click Open on first launch — macOS will remember your choice after that."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do updates work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SideRail checks for updates automatically in the background and notifies you when a new version is ready. You can also check manually anytime from the menu bar or Settings."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does SideRail tile or resize my windows?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. SideRail is intentionally focused on organizing and jumping between macOS Spaces and full-screen windows — leaving window sizing and tiling to macOS or your preferred tiler."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

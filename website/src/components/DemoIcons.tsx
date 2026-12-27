@@ -1,4 +1,4 @@
-import type { DemoShelf } from '../data/paneshelfData'
+import type { DemoShelf } from '../data/siderailData'
 
 export function SidebarEdgeIcon({ edge }: { edge: 'left' | 'right' }) {
   return (

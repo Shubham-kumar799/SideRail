@@ -9,11 +9,11 @@ import {
   REPO_URL,
   SHORTCUTS,
   type FeatureItem,
-} from './data/paneshelfData'
+} from './data/siderailData'
 import './App.css'
 
 const BUILD_COMMAND = `git clone ${REPO_URL}.git
-cd PaneShelf/macos
+cd SideRail/macos
 ./scripts/build_app.sh --install --run`
 
 function FeatureIcon({ icon }: { icon: FeatureItem['icon'] }) {
@@ -104,7 +104,7 @@ function App() {
         <div className="navbar-inner">
           <a href="#" className="brand">
             <AppIcon size={28} />
-            <span>PaneShelf</span>
+            <span>SideRail</span>
           </a>
 
           <nav className="nav-links" aria-label="Primary navigation">
@@ -151,7 +151,7 @@ function App() {
             </h1>
 
             <p className="hero-subtitle">
-              PaneShelf is a lightweight, non-activating macOS sidebar that organizes
+              SideRail is a lightweight, non-activating macOS sidebar that organizes
               windows across all Spaces and full-screen apps into custom project shelves.
               Built purely in Swift, SwiftUI, and AppKit.
             </p>
@@ -256,8 +256,8 @@ function App() {
               <div className="install-card-tag">Recommended</div>
               <h3>Direct Download</h3>
               <p>
-                Grab the latest universal <code>PaneShelf.dmg</code> from GitHub Releases,
-                drag PaneShelf into Applications, and grant Accessibility permission.
+                Grab the latest universal <code>SideRail.dmg</code> from GitHub Releases,
+                drag SideRail into Applications, and grant Accessibility permission.
               </p>
               <ul className="install-list">
                 <li>macOS 14.0 (Sonoma) or newer</li>
@@ -307,7 +307,7 @@ function App() {
             <span className="section-kicker">Permissions &amp; Privacy</span>
             <h2>Minimal permissions, zero telemetry</h2>
             <p>
-              PaneShelf runs 100% locally on your Mac. Your window titles, shelves, and
+              SideRail runs 100% locally on your Mac. Your window titles, shelves, and
               aliases never leave your machine.
             </p>
           </div>
@@ -320,7 +320,7 @@ function App() {
               </div>
               <p>
                 Used to read window titles across Spaces, focus the exact window you pick,
-                and close windows from the context menu. Enable PaneShelf in{' '}
+                and close windows from the context menu. Enable SideRail in{' '}
                 <strong>System Settings → Privacy &amp; Security → Accessibility</strong>.
               </p>
             </div>
@@ -332,7 +332,7 @@ function App() {
               </div>
               <p>
                 Only requested if you opt in to live window preview thumbnails in{' '}
-                <strong>Settings → Appearance</strong>. Without it, PaneShelf works fully
+                <strong>Settings → Appearance</strong>. Without it, SideRail works fully
                 with app icons, titles, and custom aliases.
               </p>
             </div>
@@ -344,7 +344,7 @@ function App() {
         <div className="footer-inner">
           <div className="footer-brand">
             <AppIcon size={24} />
-            <span>PaneShelf</span>
+            <span>SideRail</span>
             <span className="footer-copy">· MIT License</span>
           </div>
           <div className="footer-links">

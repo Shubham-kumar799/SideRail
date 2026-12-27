@@ -8,7 +8,7 @@ guard CommandLine.arguments.count >= 2 else {
 
 let outputURL = URL(fileURLWithPath: CommandLine.arguments[1])
 let fileManager = FileManager.default
-let tempRoot = fileManager.temporaryDirectory.appendingPathComponent("PaneShelfIcon-\(UUID().uuidString)")
+let tempRoot = fileManager.temporaryDirectory.appendingPathComponent("SideRailIcon-\(UUID().uuidString)")
 let iconsetURL = tempRoot.appendingPathComponent("AppIcon.iconset")
 
 do {

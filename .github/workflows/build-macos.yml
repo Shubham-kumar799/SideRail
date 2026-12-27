@@ -29,24 +29,24 @@ jobs:
       - name: Run core unit tests
         run: swift test
 
-      - name: Build PaneShelf.app and DMG
+      - name: Build SideRail.app and DMG
         run: |
           chmod +x scripts/build_app.sh
           ./scripts/build_app.sh --universal --dmg
 
-      - name: Zip PaneShelf.app
+      - name: Zip SideRail.app
         run: |
           cd dist
-          ditto -c -k --sequesterRsrc --keepParent PaneShelf.app PaneShelf-macOS.zip
+          ditto -c -k --sequesterRsrc --keepParent SideRail.app SideRail-macOS.zip
 
-      - name: Upload PaneShelf.dmg artifact
+      - name: Upload SideRail.dmg artifact
         uses: actions/upload-artifact@v7
         with:
-          name: PaneShelf-DMG
-          path: macos/dist/PaneShelf.dmg
+          name: SideRail-DMG
+          path: macos/dist/SideRail.dmg
 
-      - name: Upload PaneShelf.app zip artifact
+      - name: Upload SideRail.app zip artifact
         uses: actions/upload-artifact@v7
         with:
-          name: PaneShelf-App
-          path: macos/dist/PaneShelf-macOS.zip
+          name: SideRail-App
+          path: macos/dist/SideRail-macOS.zip

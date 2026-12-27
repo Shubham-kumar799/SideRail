@@ -5,17 +5,17 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>PaneShelf</string>
+    <string>SideRail</string>
     <key>CFBundleExecutable</key>
-    <string>PaneShelf</string>
+    <string>SideRail</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
-    <string>com.paneshelf.app</string>
+    <string>com.siderail.app</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>PaneShelf</string>
+    <string>SideRail</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -29,19 +29,19 @@
     <key>LSUIElement</key>
     <true/>
     <key>NSAccessibilityUsageDescription</key>
-    <string>PaneShelf uses Accessibility permission to list, focus, minimize, restore, and tile open windows across your desktop.</string>
+    <string>SideRail uses Accessibility permission to list, focus, minimize, restore, and tile open windows across your desktop.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
-    <string>Copyright © 2026 PaneShelf Contributors. Released under the MIT License.</string>
+    <string>Copyright © 2026 SideRail Contributors. Released under the MIT License.</string>
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
     <key>NSScreenCaptureUsageDescription</key>
-    <string>PaneShelf optionally uses Screen Recording permission to display live window preview thumbnails in the sidebar.</string>
+    <string>SideRail optionally uses Screen Recording permission to display live window preview thumbnails in the sidebar.</string>
     <key>SUEnableAutomaticChecks</key>
     <true/>
     <key>SUFeedURL</key>
-    <string>https://github.com/Shubham-kumar799/PaneShelf/releases/latest/download/appcast.xml</string>
+    <string>https://github.com/Shubham-kumar799/SideRail/releases/latest/download/appcast.xml</string>
     <key>SUPublicEDKey</key>
     <string>oBUzgaK98XwGp9mqboKBzn8Rk4oJBO1ba3RKVHSYBbM=</string>
 </dict>

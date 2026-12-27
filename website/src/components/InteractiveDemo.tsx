@@ -14,7 +14,7 @@ import {
   DEMO_WINDOWS,
   type DemoShelf,
   type DemoWindow,
-} from '../data/paneshelfData'
+} from '../data/siderailData'
 import { AppIcon } from './AppIcon'
 import {
   ChevronIcon,
@@ -527,8 +527,8 @@ export function InteractiveDemo({ accentHex, onAccentChange }: InteractiveDemoPr
             <button
               type="button"
               className={`demo-edge-trigger demo-edge-trigger--${edge}`}
-              aria-label="Reveal PaneShelf sidebar"
-              title="Hover or click to reveal PaneShelf"
+              aria-label="Reveal SideRail sidebar"
+              title="Hover or click to reveal SideRail"
               onMouseEnter={() => {
                 cancelAutoHide()
                 setIsSidebarOpen(true)
@@ -545,7 +545,7 @@ export function InteractiveDemo({ accentHex, onAccentChange }: InteractiveDemoPr
           {/* Sliding Sidebar Panel */}
           <aside
             className={`demo-sidebar demo-sidebar--${edge} demo-sidebar--${density} ${isSidebarOpen ? 'is-open' : 'is-hidden'}`}
-            aria-label="Interactive PaneShelf sidebar preview"
+            aria-label="Interactive SideRail sidebar preview"
             onClick={(e) => e.stopPropagation()}
             onMouseEnter={cancelAutoHide}
             onMouseLeave={scheduleAutoHide}
@@ -565,7 +565,7 @@ export function InteractiveDemo({ accentHex, onAccentChange }: InteractiveDemoPr
                   >
                     <SidebarEdgeIcon edge={edge} />
                   </button>
-                  <span className="demo-sidebar-name">PaneShelf</span>
+                  <span className="demo-sidebar-name">SideRail</span>
                 </div>
                 <div className="demo-sidebar-actions">
                   <button
@@ -864,7 +864,7 @@ export function InteractiveDemo({ accentHex, onAccentChange }: InteractiveDemoPr
                   <div>
                     <div className="demo-window-heading">{activeWindow.previewHeadline}</div>
                     <div className="demo-window-meta">
-                      Focused via PaneShelf · {activeWindow.appName}
+                      Focused via SideRail · {activeWindow.appName}
                       {activeWindow.alias ? ` · Alias: "${activeWindow.alias}"` : ''}
                     </div>
                   </div>

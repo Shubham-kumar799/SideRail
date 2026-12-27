@@ -39,17 +39,17 @@ jobs:
       - name: Run core unit tests
         run: swift test
 
-      - name: Build universal PaneShelf.app and DMG
+      - name: Build universal SideRail.app and DMG
         run: |
           chmod +x scripts/build_app.sh
           ./scripts/build_app.sh --universal --dmg \
             --version "${{ steps.meta.outputs.version }}" \
             --build "${{ steps.meta.outputs.build }}"
 
-      - name: Zip PaneShelf.app
+      - name: Zip SideRail.app
         run: |
           cd dist
-          ditto -c -k --sequesterRsrc --keepParent PaneShelf.app PaneShelf-macOS.zip
+          ditto -c -k --sequesterRsrc --keepParent SideRail.app SideRail-macOS.zip
 
       - name: Sign update archive and generate appcast.xml
         env:
@@ -61,10 +61,10 @@ jobs:
           SPARKLE_VER="2.6.4"
           mkdir -p /tmp/sparkle-tools
           curl -sSL "https://github.com/sparkle-project/Sparkle/releases/download/${SPARKLE_VER}/Sparkle-${SPARKLE_VER}.tar.xz" | tar -xJ -C /tmp/sparkle-tools
-          ZIP_PATH="dist/PaneShelf-macOS.zip"
+          ZIP_PATH="dist/SideRail-macOS.zip"
           FILE_SIZE="$(stat -f%z "${ZIP_PATH}")"
           PUB_DATE="$(date -u '+%a, %d %b %Y %H:%M:%S +0000')"
-          DOWNLOAD_URL="https://github.com/Shubham-kumar799/PaneShelf/releases/download/${TAG}/PaneShelf-macOS.zip"
+          DOWNLOAD_URL="https://github.com/Shubham-kumar799/SideRail/releases/download/${TAG}/SideRail-macOS.zip"
           ED_SIGNATURE=""
           if [[ -n "${SPARKLE_PRIVATE_KEY}" ]]; then
             SIGN_OUT="$(printf '%s' "${SPARKLE_PRIVATE_KEY}" | /tmp/sparkle-tools/bin/sign_update --ed-key-file - "${ZIP_PATH}")"
@@ -80,8 +80,8 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
             <channel>
-              <title>PaneShelf Updates</title>
-              <link>https://github.com/Shubham-kumar799/PaneShelf/releases</link>
+              <title>SideRail Updates</title>
+              <link>https://github.com/Shubham-kumar799/SideRail/releases</link>
               <description>Most recent changes with links to updates.</description>
               <language>en</language>
               <item>
@@ -108,15 +108,15 @@ jobs:
         run: |
           if gh release view "${TAG}" >/dev/null 2>&1; then
             gh release upload "${TAG}" \
-              dist/PaneShelf.dmg \
-              dist/PaneShelf-macOS.zip \
+              dist/SideRail.dmg \
+              dist/SideRail-macOS.zip \
               dist/appcast.xml \
               --clobber
           else
             gh release create "${TAG}" \
-              dist/PaneShelf.dmg \
-              dist/PaneShelf-macOS.zip \
+              dist/SideRail.dmg \
+              dist/SideRail-macOS.zip \
               dist/appcast.xml \
-              --title "PaneShelf ${VERSION}" \
+              --title "SideRail ${VERSION}" \
               --generate-notes
           fi

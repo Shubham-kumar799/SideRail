@@ -1,5 +1,6 @@
 export const REPO_URL = 'https://github.com/Shubham-kumar799/SideRail'
 export const RELEASES_URL = `${REPO_URL}/releases/latest`
+export const DMG_DOWNLOAD_URL = `${REPO_URL}/releases/latest/download/SideRail.dmg`
 export const ISSUES_URL = `${REPO_URL}/issues`
 export const FEATURE_REQUEST_URL = `${REPO_URL}/issues/new?labels=enhancement&title=%5BFeature%5D+`
 export const BUG_REPORT_URL = `${REPO_URL}/issues/new?labels=bug&title=%5BBug%5D+`

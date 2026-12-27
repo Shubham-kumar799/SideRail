@@ -6,6 +6,7 @@ import {
   BUG_REPORT_URL,
   CONTACT_EMAIL,
   CONTACT_MAILTO,
+  DMG_DOWNLOAD_URL,
   FAQS,
   FEATURES,
   FEATURE_REQUEST_URL,
@@ -138,7 +139,7 @@ function App() {
               <GitHubIcon />
               <span>GitHub</span>
             </a>
-            <a className="ed-btn ed-btn--ink ed-btn--sm" href={RELEASES_URL} target="_blank" rel="noreferrer">
+            <a className="ed-btn ed-btn--ink ed-btn--sm" href={DMG_DOWNLOAD_URL}>
               <DownloadIcon />
               <span>Download</span>
             </a>
@@ -166,7 +167,7 @@ function App() {
               </p>
 
               <div className="ed-hero-actions">
-                <a className="ed-btn ed-btn--ink" href={RELEASES_URL} target="_blank" rel="noreferrer">
+                <a className="ed-btn ed-btn--ink" href={DMG_DOWNLOAD_URL}>
                   <DownloadIcon />
                   <span>Download for macOS</span>
                 </a>
@@ -302,7 +303,7 @@ function App() {
                   security prompt
                 </li>
               </ul>
-              <a className="ed-btn ed-btn--ink" href={RELEASES_URL} target="_blank" rel="noreferrer">
+              <a className="ed-btn ed-btn--ink" href={DMG_DOWNLOAD_URL}>
                 <DownloadIcon />
                 <span>Download Latest Release</span>
               </a>

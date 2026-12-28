@@ -22,6 +22,13 @@ defer {
     try? fileManager.removeItem(at: tempRoot)
 }
 
+func srgbColor(_ hex: UInt32, alpha: CGFloat = 1.0) -> CGColor {
+    let r = CGFloat((hex >> 16) & 0xFF) / 255.0
+    let g = CGFloat((hex >> 8) & 0xFF) / 255.0
+    let b = CGFloat(hex & 0xFF) / 255.0
+    return CGColor(colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!, components: [r, g, b, alpha])!
+}
+
 func renderIcon(pixelSize: Int) -> Data? {
     let size = CGFloat(pixelSize)
     guard let rep = NSBitmapImageRep(
@@ -51,213 +58,57 @@ func renderIcon(pixelSize: Int) -> Data? {
 
     ctx.clear(CGRect(x: 0, y: 0, width: size, height: size))
 
-    // Apple HIG squircle outer inset
-    let inset = size * 0.08
-    let iconRect = CGRect(x: inset, y: inset, width: size - inset * 2, height: size - inset * 2)
-    let cornerRadius = iconRect.width * 0.225
+    // Apple HIG squircle outer inset (92x92 in a 100x100 SVG coordinate space)
+    let scale = size / 100.0
+    func s(_ v: CGFloat) -> CGFloat { v * scale }
+    func r(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> CGRect {
+        // Flip Y from SVG top-left origin to AppKit bottom-left origin
+        CGRect(x: s(x), y: size - s(y) - s(h), width: s(w), height: s(h))
+    }
 
-    // Subtle drop shadow
+    // Subtle drop shadow matching macOS icon depth
+    let outerSquircle = CGPath(roundedRect: r(4, 4, 92, 92), cornerWidth: s(22), cornerHeight: s(22), transform: nil)
     ctx.saveGState()
-    ctx.setShadow(
-        offset: CGSize(width: 0, height: -size * 0.018),
-        blur: size * 0.04,
-        color: CGColor(red: 0.04, green: 0.05, blue: 0.12, alpha: 0.35)
-    )
-    let squirclePath = CGPath(
-        roundedRect: iconRect,
-        cornerWidth: cornerRadius,
-        cornerHeight: cornerRadius,
-        transform: nil
-    )
-    ctx.addPath(squirclePath)
-    ctx.setFillColor(CGColor(red: 0.09, green: 0.11, blue: 0.21, alpha: 1.0))
+    if pixelSize >= 64 {
+        ctx.setShadow(
+            offset: CGSize(width: 0, height: -s(1.6)),
+            blur: s(3.2),
+            color: srgbColor(0x000000, alpha: 0.28)
+        )
+    }
+    ctx.addPath(outerSquircle)
+    ctx.setFillColor(srgbColor(0x151513))
     ctx.fillPath()
     ctx.restoreGState()
 
-    // Clip to squircle for gradient & interior elements
-    ctx.saveGState()
-    ctx.addPath(squirclePath)
-    ctx.clip()
+    // Inner hairline border (#2D2D28)
+    let innerBorder = CGPath(roundedRect: r(6, 6, 88, 88), cornerWidth: s(20), cornerHeight: s(20), transform: nil)
+    ctx.addPath(innerBorder)
+    ctx.setStrokeColor(srgbColor(0x2D2D28))
+    ctx.setLineWidth(max(1.0, s(1.5)))
+    ctx.strokePath()
 
-    let colorSpace = CGColorSpaceCreateDeviceRGB()
-    let bgColors = [
-        CGColor(red: 0.16, green: 0.20, blue: 0.42, alpha: 1.0),
-        CGColor(red: 0.09, green: 0.11, blue: 0.24, alpha: 1.0),
-        CGColor(red: 0.06, green: 0.07, blue: 0.16, alpha: 1.0)
-    ] as CFArray
-    let locations: [CGFloat] = [0.0, 0.52, 1.0]
-    if let gradient = CGGradient(colorsSpace: colorSpace, colors: bgColors, locations: locations) {
-        ctx.drawLinearGradient(
-            gradient,
-            start: CGPoint(x: iconRect.minX, y: iconRect.maxY),
-            end: CGPoint(x: iconRect.maxX, y: iconRect.minY),
-            options: []
-        )
-    }
-
-    // Subtle radial highlight in top-right corner
-    let glowColors = [
-        CGColor(red: 0.38, green: 0.52, blue: 0.98, alpha: 0.32),
-        CGColor(red: 0.38, green: 0.52, blue: 0.98, alpha: 0.0)
-    ] as CFArray
-    if let glow = CGGradient(colorsSpace: colorSpace, colors: glowColors, locations: [0.0, 1.0]) {
-        let center = CGPoint(x: iconRect.maxX * 0.85, y: iconRect.maxY * 0.85)
-        ctx.drawRadialGradient(
-            glow,
-            startCenter: center,
-            startRadius: 0,
-            endCenter: center,
-            endRadius: iconRect.width * 0.72,
-            options: []
-        )
-    }
-
-    // Inner layout frame
-    let pad = iconRect.width * 0.115
-    let innerRect = iconRect.insetBy(dx: pad, dy: pad)
-    let gap = innerRect.width * 0.065
-
-    // Frosted left sidebar strip
-    let sidebarWidth = innerRect.width * 0.29
-    let sidebarRect = CGRect(
-        x: innerRect.minX,
-        y: innerRect.minY,
-        width: sidebarWidth,
-        height: innerRect.height
-    )
-    let panelRadius = innerRect.width * 0.085
-    let sidebarPath = CGPath(
-        roundedRect: sidebarRect,
-        cornerWidth: panelRadius,
-        cornerHeight: panelRadius,
-        transform: nil
-    )
-    ctx.saveGState()
-    ctx.addPath(sidebarPath)
-    ctx.setFillColor(CGColor(red: 0.88, green: 0.92, blue: 1.0, alpha: 0.22))
+    // Left vertical ivory rail (#F6F4EE)
+    let railPath = CGPath(roundedRect: r(20, 20, 14, 60), cornerWidth: s(4), cornerHeight: s(4), transform: nil)
+    ctx.addPath(railPath)
+    ctx.setFillColor(srgbColor(0xF6F4EE))
     ctx.fillPath()
-    ctx.addPath(sidebarPath)
-    ctx.setStrokeColor(CGColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 0.36))
-    ctx.setLineWidth(max(1.0, size * 0.008))
-    ctx.strokePath()
-    ctx.restoreGState()
 
-    // Window-row pills inside sidebar
-    let pillMarginX = sidebarRect.width * 0.16
-    let pillWidth = sidebarRect.width - pillMarginX * 2
-    let pillHeight = sidebarRect.height * 0.095
-    let pillSpacing = sidebarRect.height * 0.075
-    let pillColors: [CGColor] = [
-        CGColor(red: 0.42, green: 0.68, blue: 1.0, alpha: 0.95),
-        CGColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 0.68),
-        CGColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 0.45),
-        CGColor(red: 0.48, green: 0.86, blue: 0.72, alpha: 0.82)
-    ]
+    // Vermilion active pip (#D94A2B)
+    ctx.setFillColor(srgbColor(0xD94A2B))
+    ctx.fillEllipse(in: r(27 - 3.6, 34 - 3.6, 7.2, 7.2))
 
-    for (idx, pillColor) in pillColors.enumerated() {
-        let topY = sidebarRect.maxY - sidebarRect.height * 0.18 - CGFloat(idx) * (pillHeight + pillSpacing)
-        let pillRect = CGRect(
-            x: sidebarRect.minX + pillMarginX,
-            y: topY - pillHeight,
-            width: idx == 2 ? pillWidth * 0.76 : pillWidth,
-            height: pillHeight
-        )
-        let pillPath = CGPath(
-            roundedRect: pillRect,
-            cornerWidth: pillHeight * 0.48,
-            cornerHeight: pillHeight * 0.48,
-            transform: nil
-        )
-        ctx.addPath(pillPath)
-        ctx.setFillColor(pillColor)
-        ctx.fillPath()
-    }
+    // Upper window bar (#F6F4EE)
+    let topBar = CGPath(roundedRect: r(42, 20, 38, 27), cornerWidth: s(4), cornerHeight: s(4), transform: nil)
+    ctx.addPath(topBar)
+    ctx.setFillColor(srgbColor(0xF6F4EE))
+    ctx.fillPath()
 
-    // Two crisp tiled window panes on the right
-    let rightX = sidebarRect.maxX + gap
-    let rightWidth = innerRect.maxX - rightX
-    let topPaneHeight = innerRect.height * 0.56 - gap * 0.5
-    let bottomPaneHeight = innerRect.height - topPaneHeight - gap
-
-    let topPaneRect = CGRect(
-        x: rightX,
-        y: innerRect.minY + bottomPaneHeight + gap,
-        width: rightWidth,
-        height: topPaneHeight
-    )
-    let bottomPaneRect = CGRect(
-        x: rightX,
-        y: innerRect.minY,
-        width: rightWidth,
-        height: bottomPaneHeight
-    )
-
-    func drawPane(_ rect: CGRect, fillTop: CGColor, fillBottom: CGColor, accentDot: CGColor) {
-        let path = CGPath(
-            roundedRect: rect,
-            cornerWidth: panelRadius,
-            cornerHeight: panelRadius,
-            transform: nil
-        )
-        ctx.saveGState()
-        ctx.addPath(path)
-        ctx.clip()
-        if let paneGrad = CGGradient(colorsSpace: colorSpace, colors: [fillTop, fillBottom] as CFArray, locations: [0.0, 1.0]) {
-            ctx.drawLinearGradient(
-                paneGrad,
-                start: CGPoint(x: rect.minX, y: rect.maxY),
-                end: CGPoint(x: rect.maxX, y: rect.minY),
-                options: []
-            )
-        }
-
-        // Top window chrome bar
-        let barHeight = rect.height * 0.24
-        ctx.setFillColor(CGColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 0.28))
-        ctx.fill(CGRect(x: rect.minX, y: rect.maxY - barHeight, width: rect.width, height: barHeight))
-
-        // Tiny indicator dot on window chrome
-        let dotSize = max(1.5, barHeight * 0.42)
-        let dotRect = CGRect(
-            x: rect.minX + barHeight * 0.42,
-            y: rect.maxY - (barHeight + dotSize) * 0.5,
-            width: dotSize,
-            height: dotSize
-        )
-        ctx.setFillColor(accentDot)
-        ctx.fillEllipse(in: dotRect)
-
-        ctx.restoreGState()
-
-        ctx.saveGState()
-        ctx.addPath(path)
-        ctx.setStrokeColor(CGColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 0.42))
-        ctx.setLineWidth(max(1.0, size * 0.008))
-        ctx.strokePath()
-        ctx.restoreGState()
-    }
-
-    drawPane(
-        topPaneRect,
-        fillTop: CGColor(red: 0.94, green: 0.96, blue: 1.0, alpha: 0.92),
-        fillBottom: CGColor(red: 0.77, green: 0.85, blue: 1.0, alpha: 0.84),
-        accentDot: CGColor(red: 0.30, green: 0.54, blue: 0.98, alpha: 1.0)
-    )
-    drawPane(
-        bottomPaneRect,
-        fillTop: CGColor(red: 0.72, green: 0.82, blue: 1.0, alpha: 0.42),
-        fillBottom: CGColor(red: 0.46, green: 0.58, blue: 0.96, alpha: 0.30),
-        accentDot: CGColor(red: 0.34, green: 0.80, blue: 0.66, alpha: 1.0)
-    )
-
-    // Crisp outer rim highlight
-    ctx.restoreGState()
-    ctx.saveGState()
-    ctx.addPath(squirclePath)
-    ctx.setStrokeColor(CGColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 0.24))
-    ctx.setLineWidth(max(1.0, size * 0.009))
-    ctx.strokePath()
-    ctx.restoreGState()
+    // Lower muted window bar (#6F6C63)
+    let bottomBar = CGPath(roundedRect: r(42, 53, 38, 27), cornerWidth: s(4), cornerHeight: s(4), transform: nil)
+    ctx.addPath(bottomBar)
+    ctx.setFillColor(srgbColor(0x6F6C63))
+    ctx.fillPath()
 
     NSGraphicsContext.restoreGraphicsState()
     return rep.representation(using: .png, properties: [:])

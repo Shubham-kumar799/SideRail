@@ -167,10 +167,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func setupStatusItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = item.button {
-            let symbol = NSImage(systemSymbolName: "sidebar.squares.left", accessibilityDescription: "SpaceRail")
-                ?? NSImage(systemSymbolName: "sidebar.left", accessibilityDescription: "SpaceRail")
-            symbol?.isTemplate = true
-            button.image = symbol
+            button.image = Self.makeMenuBarIcon()
             button.toolTip = "SpaceRail — Window Manager"
         }
 
@@ -178,6 +175,48 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.delegate = self
         item.menu = menu
         statusItem = item
+    }
+
+    private static func makeMenuBarIcon() -> NSImage {
+        let size = NSSize(width: 18, height: 18)
+        let image = NSImage(size: size, flipped: false) { rect in
+            let s: (CGFloat) -> CGFloat = { $0 * (rect.width / 100.0) }
+            let r: (CGFloat, CGFloat, CGFloat, CGFloat) -> NSRect = { x, y, w, h in
+                NSRect(x: s(x), y: rect.height - s(y) - s(h), width: s(w), height: s(h))
+            }
+
+            // Outer squircle border matching SpaceRail mark
+            let outer = NSBezierPath(roundedRect: r(8, 8, 84, 84), xRadius: s(20), yRadius: s(20))
+            NSColor.black.setStroke()
+            outer.lineWidth = 1.25
+            outer.stroke()
+
+            // Left vertical rail with active Space pip cutout
+            let rail = NSBezierPath(roundedRect: r(22, 22, 16, 56), xRadius: s(4), yRadius: s(4))
+            NSColor.black.setFill()
+            rail.fill()
+
+            NSGraphicsContext.saveGraphicsState()
+            NSGraphicsContext.current?.cgContext.setBlendMode(.clear)
+            let pip = NSBezierPath(ovalIn: r(30 - 4.2, 36 - 4.2, 8.4, 8.4))
+            pip.fill()
+            NSGraphicsContext.restoreGraphicsState()
+
+            // Upper window bar (solid)
+            let topBar = NSBezierPath(roundedRect: r(46, 22, 32, 24), xRadius: s(4), yRadius: s(4))
+            NSColor.black.setFill()
+            topBar.fill()
+
+            // Lower window bar (lighter opacity for hierarchy)
+            let bottomBar = NSBezierPath(roundedRect: r(46, 54, 32, 24), xRadius: s(4), yRadius: s(4))
+            NSColor.black.withAlphaComponent(0.45).setFill()
+            bottomBar.fill()
+
+            return true
+        }
+        image.isTemplate = true
+        image.accessibilityDescription = "SpaceRail"
+        return image
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {

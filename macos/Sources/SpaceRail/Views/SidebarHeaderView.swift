@@ -11,14 +11,13 @@ struct SidebarHeaderView: View {
             // Top bar: brand + quick actions
             HStack(spacing: 6) {
                 HStack(spacing: 6) {
-                    HeaderIconButton(
-                        systemName: settings.sidebarEdge == .left ? "sidebar.left" : "sidebar.right",
-                        helpText: "Hide Sidebar (⌥S)",
-                        tint: settings.accentColor,
-                        badgeBackground: settings.accentColor.opacity(0.16)
-                    ) {
+                    Button {
                         viewModel.requestHideSidebar()
+                    } label: {
+                        SpaceRailLogoMark(size: 22)
                     }
+                    .buttonStyle(.plain)
+                    .help("Hide Sidebar (⌥S)")
                     Text("SpaceRail")
                         .font(.system(size: 13, weight: .semibold))
                 }
@@ -133,6 +132,40 @@ struct SidebarHeaderView: View {
         .padding(.horizontal, 12)
         .padding(.top, 12)
         .padding(.bottom, 8)
+    }
+}
+
+private struct SpaceRailLogoMark: View {
+    let size: CGFloat
+
+    var body: some View {
+        Canvas { context, canvasSize in
+            let s: (CGFloat) -> CGFloat = { $0 * (canvasSize.width / 100.0) }
+            let r: (CGFloat, CGFloat, CGFloat, CGFloat) -> CGRect = { x, y, w, h in
+                CGRect(x: s(x), y: s(y), width: s(w), height: s(h))
+            }
+
+            let outer = Path(roundedRect: r(4, 4, 92, 92), cornerRadius: s(22), style: .continuous)
+            context.fill(outer, with: .color(Color(red: 0x15 / 255.0, green: 0x15 / 255.0, blue: 0x13 / 255.0)))
+
+            let border = Path(roundedRect: r(6, 6, 88, 88), cornerRadius: s(20), style: .continuous)
+            context.stroke(
+                border,
+                with: .color(Color(red: 0x2D / 255.0, green: 0x2D / 255.0, blue: 0x28 / 255.0)),
+                lineWidth: max(0.75, s(1.5))
+            )
+
+            let ivory = Color(red: 0xF6 / 255.0, green: 0xF4 / 255.0, blue: 0xEE / 255.0)
+            let vermilion = Color(red: 0xD9 / 255.0, green: 0x4A / 255.0, blue: 0x2B / 255.0)
+            let muted = Color(red: 0x6F / 255.0, green: 0x6C / 255.0, blue: 0x63 / 255.0)
+
+            context.fill(Path(roundedRect: r(20, 20, 14, 60), cornerRadius: s(4), style: .continuous), with: .color(ivory))
+            context.fill(Path(ellipseIn: r(27 - 3.6, 34 - 3.6, 7.2, 7.2)), with: .color(vermilion))
+            context.fill(Path(roundedRect: r(42, 20, 38, 27), cornerRadius: s(4), style: .continuous), with: .color(ivory))
+            context.fill(Path(roundedRect: r(42, 53, 38, 27), cornerRadius: s(4), style: .continuous), with: .color(muted))
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }
 

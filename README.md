@@ -1,134 +1,125 @@
+<div align="center">
+
+<img src="website/public/favicon.svg" width="76" height="76" alt="SpaceRail logo" />
+
 # SpaceRail
 
-**SpaceRail** is a lightweight, native macOS All-Spaces window and workspace manager inspired by WindowShelf. Built purely with Swift, SwiftUI, AppKit, the macOS Accessibility API, ScreenCaptureKit, a dynamic SkyLight Space bridge, and `CGEventTap` + Carbon global hotkeys — no Electron, no Dock icon clutter, no persistent screen overlays.
+**Keep every window on a quiet rail.**
 
-## Features
+A lightweight, native macOS sidebar that gathers every open window across all your Spaces and full-screen apps into tidy project shelves — fast, private, and free.
 
-- **Non-Activating Full-Height Sidebar (`NSPanel`)**
-  - Docks full-height to the **left** or **right** screen edge above full-screen windows (`.popUpMenu - 1` window level, keeping menus and context menus above the panel) with automatic sleep/wake recovery and App Nap opt-out (without blocking system sleep).
-  - **Auto-Hide (Default)** retreats off-screen and reveals smoothly from the 6px edge trigger strip or `⌥S`. Closes automatically after 2 seconds off-panel with no interaction (configurable from 0.5s to 10.0s in Settings → Behavior) or immediately when clicking outside, and stays tucked away when switching Spaces.
-  - **Locked Visible (Pinned)** mode keeps the sidebar open while you work.
-  - **Multi-monitor aware**: pin to the primary display or automatically follow your mouse cursor across displays.
-  - Minimal top bar without window-count clutter.
-- **All-Spaces Window Discovery & Accurate Focus**
-  - Lists windows across all macOS Spaces by default (toggleable to the current Space only in Settings → Behavior or the menu bar).
-  - Accurately distinguishes multiple windows of the same app (for example, multiple IDE windows) without Safari tab-group duplicates.
-  - Clicking a window or pressing `Return` jumps directly to the exact window and full-screen Space.
-- **Custom Project Shelves & App Grouping**
-  - Switch instantly between **Shelves** (cross-app task/project groups) and **Apps** grouping.
-  - Create, edit, color-code (12 curated accents), pick icons (12 SF Symbols), reorder shelves via drag-and-drop, collapse/expand sections, and delete shelves.
-  - Drag a window onto a shelf header or anywhere inside its expanded body to assign it — or use the row-hover **Move to Shelf** menu (`tray.and.arrow.down`) or right-click context menu.
-  - Close windows directly from the context menu; shelf assignments persist across relaunches using normalized window signatures (automatically handling `"— Edited"`, `"•"`, and trailing `*` dirty markers).
-- **Custom Window Renaming**
-  - Rename any window (great for multiple IDE or Terminal windows with identical titles) via the row-hover pencil button or right-click **Rename Window…**, with one-click reset to the original title.
-  - Custom aliases are searchable and persist across relaunches for uniquely titled windows.
-- **Optional Live Thumbnails**
-  - Uses `ScreenCaptureKit` (`SCScreenshotManager.captureImage`) gated cleanly by `CGPreflightScreenCaptureAccess()`. Off by default so no Screen Recording prompt appears unless you opt in.
-- **Native Polish & Keyboard Workflow**
-  - **System / Light / Dark** appearance (driven synchronously via AppKit `NSAppearance` to prevent mixed light/dark states), **Compact / Comfortable** row density, 12 accent colors, live multi-token search (matching custom aliases, window titles, and app names), standard text-editing shortcuts (`⌘A`/`C`/`X`/`V`/`Z`/`⇧⌘Z`) inside Search and sheets, `.activeAlways` AppKit hover tracking so hover controls work even while the non-activating panel is inactive, and Launch at Login (`SMAppService`).
+[![Release](https://img.shields.io/github/v/release/Shubham-kumar799/SpaceRail?style=flat-square&color=d94a2b&label=release)](https://github.com/Shubham-kumar799/SpaceRail/releases/latest)
+[![Platform](https://img.shields.io/badge/macOS-14.0%2B-151513?style=flat-square)](https://spacerail.skumar799874.workers.dev)
+[![Architecture](https://img.shields.io/badge/Apple%20Silicon%20%26%20Intel-universal-6f6c63?style=flat-square)](https://github.com/Shubham-kumar799/SpaceRail/releases/latest)
+[![License](https://img.shields.io/github/license/Shubham-kumar799/SpaceRail?style=flat-square&color=2f6f4e)](LICENSE)
 
-> **Scope & Removed Features:** Window **tiling / stacking**, window **minimizing**, **Focus Mode**, and **Show Desktop** were intentionally removed. SpaceRail focuses on organizing and jumping between macOS Spaces and full-screen windows rather than resizing or minimizing them.
+[**Download DMG**](https://github.com/Shubham-kumar799/SpaceRail/releases/latest/download/SpaceRail.dmg) · [**Website**](https://spacerail.skumar799874.workers.dev) · [**Report a Bug**](https://github.com/Shubham-kumar799/SpaceRail/issues/new?labels=bug&title=%5BBug%5D+) · [**Request a Feature**](https://github.com/Shubham-kumar799/SpaceRail/issues/new?labels=enhancement&title=%5BFeature%5D+)
+
+<br />
+
+<img src="website/public/og-image.png" width="820" alt="SpaceRail preview banner" />
+
+</div>
+
+---
+
+## Highlights
+
+- **All-Spaces Discovery** — See every window across all macOS Spaces and full-screen apps in one list (or toggle to the current Space only). Click or press `Return` to jump straight to the exact window.
+- **Custom Project Shelves** — Group windows from any app into color-coded shelves with custom icons. Drag to assign or reorder, collapse sections, and keep your setup across relaunches.
+- **Slide-Out Edge Sidebar** — Slides smoothly from the left or right edge over full-screen apps without stealing focus. Reveal it via edge hover or `⌥S`, auto-hide after a configurable delay, or pin it open.
+- **Custom Window Renaming** — Tell identical browser, document, or editor windows apart at a glance with searchable custom names and one-click reset.
+- **Optional Live Thumbnails** — Preview what's inside each window right in the sidebar. Off by default so you never see a Screen Recording prompt unless you opt in.
+- **Fast, Native & Private** — Built purely for macOS with zero Electron, no Dock clutter, no accounts, and no tracking. Includes automatic in-app updates via Sparkle 2 and Launch at Login.
+
+> **Intentional scope:** SpaceRail focuses strictly on organizing and jumping between macOS Spaces and full-screen windows — leaving window sizing and tiling to macOS or your preferred tiler.
+
+## Install
+
+### Download (Recommended)
+
+1. Download the latest [**`SpaceRail.dmg`**](https://github.com/Shubham-kumar799/SpaceRail/releases/latest/download/SpaceRail.dmg) (universal binary for Apple Silicon & Intel, macOS 14.0+).
+2. Drag **SpaceRail** into your **Applications** folder.
+3. On first launch, **right-click SpaceRail → Open** to bypass the macOS security prompt (CI builds are ad-hoc signed).
+4. Grant **Accessibility** permission when prompted (**System Settings → Privacy & Security → Accessibility**).
+
+Updates are delivered automatically in the background via Sparkle 2, or manually from the menu bar or Settings.
+
+### Build from Source
+
+Requires macOS 14.0 (Sonoma) or newer and Xcode / Command Line Tools (`xcode-select --install`).
+
+```bash
+git clone https://github.com/Shubham-kumar799/SpaceRail.git
+cd SpaceRail/macos
+
+# Run unit tests
+swift test
+
+# Build, sign, install to /Applications, and launch
+./scripts/build_app.sh --install --run
+```
 
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
 | --- | --- |
-| `⌥S` | Toggle / focus sidebar |
-| `⌘F` | Focus sidebar search field (and select existing text) |
+| `⌥S` | Toggle sidebar from any app or full-screen Space |
+| `⌘F` | Focus search field (and select existing text) |
 | `↑` / `↓` | Move selection inside sidebar |
-| `Return` | Focus selected window |
+| `Return` | Jump to the selected window |
 | `Esc` | Clear search or hide auto-hide sidebar |
-| `⌘A` / `⌘C` / `⌘X` / `⌘V` | Select All / Copy / Cut / Paste in Search and sheets |
+| `⌘A` / `⌘C` / `⌘X` / `⌘V` | Standard editing shortcuts in Search and sheets |
 | `⌘Z` / `⇧⌘Z` | Undo / Redo in Search and sheets |
 | `⌘,` | Open Settings |
 | `⌘Q` | Quit SpaceRail |
 
-## Architecture
+## Permissions
+
+| Permission | Required | Why |
+| --- | --- | --- |
+| **Accessibility** | Yes | Reads window titles across Spaces, focuses the window you pick, and closes windows from the right-click menu. |
+| **Screen Recording** | Optional | Only requested if you enable live window preview thumbnails in **Settings → Appearance**. Off by default. |
+
+<details>
+<summary><strong>Project Architecture &amp; Developer Guide</strong></summary>
+
+<br />
 
 ```
 SpaceRail/
-├── .github/workflows/build-macos.yml   # GitHub Actions CI on macos-15 (scoped to macos/**)
-├── macos/                              # Native macOS app (Swift Package)
-│   ├── Package.swift                   # Swift 5.9, macOS 14+
-│   ├── Resources/Info.plist            # Bundle metadata, LSUIElement, permission descriptions
+├── .github/workflows/
+│   ├── build-macos.yml                 # CI tests & universal DMG build (scoped to macos/**)
+│   └── release-macos.yml               # Tagged release + Sparkle EdDSA signing + appcast.xml
+├── macos/                              # Native macOS app (Swift Package, macOS 14+)
+│   ├── Package.swift
+│   ├── Resources/Info.plist
 │   ├── scripts/
-│   │   ├── build_app.sh                # Build (native or universal), icon gen, bundle, Xcode/ad-hoc sign, DMG/install
-│   │   └── generate_icon.swift         # CoreGraphics/AppKit .icns generator
+│   │   ├── build_app.sh                # Build, icon gen, bundle, Sparkle embed, sign, DMG/install
+│   │   └── generate_icon.swift         # Swiss geometric .icns generator
 │   ├── Sources/
-│   │   ├── SpaceRailCore/              # Pure-Foundation core (geometry, shelf store, aliases, filter, keyboard nav)
-│   │   └── SpaceRail/                  # Native AppKit + SwiftUI menu bar app
-│   │       ├── main.swift
-│   │       ├── AppDelegate.swift
-│   │       ├── Models/
-│   │       ├── Services/
-│   │       │   ├── SkyLightBridge.swift    # Dynamic Space discovery & switching bridge
-│   │       │   ├── HotKeyManager.swift     # Active CGEventTap + Carbon hotkey + global monitor fallback
-│   │       │   ├── WindowMonitor.swift
-│   │       │   ├── WindowActions.swift
-│   │       │   ├── ThumbnailService.swift
-│   │       │   └── ...
-│   │       ├── ViewModels/
-│   │       └── Views/
-│   │           ├── HoverTrackingView.swift # AppKit .activeAlways hover bridge for non-activating panels
-│   │           ├── SidebarPanelController.swift
-│   │           ├── SidebarRootView.swift
-│   │           ├── SettingsWindowController.swift
-│   │           ├── SettingsView.swift
-│   │           └── ...
-│   └── Tests/
-│       └── SpaceRailCoreTests/         # XCTest unit tests for core logic
-└── website/                            # Vite + React + TypeScript static site (Cloudflare Pages)
+│   │   ├── SpaceRailCore/              # Pure-Foundation core logic (geometry, shelves, nav, filter)
+│   │   └── SpaceRail/                  # AppKit + SwiftUI menu bar app
+│   └── Tests/SpaceRailCoreTests/       # Core unit tests
+└── website/                            # Vite + React + TypeScript site (Cloudflare Workers/Pages)
 ```
 
-## Build & Install on macOS
-
-**Requirements:** macOS 14.0 (Sonoma) or newer and Xcode / Xcode Command Line Tools (`xcode-select --install`).
-
-```bash
-cd macos
-
-# 1. Run unit tests
-swift test
-
-# 2. Build, bundle, sign, install to /Applications, and launch
-./scripts/build_app.sh --install --run
-
-# Optional: build a universal binary (arm64 + x86_64) and DMG (macos/dist/SpaceRail.dmg)
-./scripts/build_app.sh --universal --dmg
-
-# Optional: debug build
-./scripts/build_app.sh --debug --run
-
-# Optional: explicit codesign identity or forced ad-hoc signing
-./scripts/build_app.sh --sign "Apple Development: Your Name (TEAMID)"
-./scripts/build_app.sh --adhoc
-```
-
-**Signing behavior:** On local builds (when `CI` is unset), `macos/scripts/build_app.sh` automatically detects your **Developer ID Application** or **Apple Development** certificate from Xcode's keychain so rebuilds preserve Accessibility permissions and avoid Gatekeeper warnings. When no certificate is available (or in CI), it falls back to ad-hoc signing (`-`).
-
-> **Note:** Pushing changes under `macos/` to GitHub triggers `.github/workflows/build-macos.yml` on `macos-15`, which runs `swift test`, builds the universal app bundle and `SpaceRail.dmg`, and uploads both as workflow artifacts.
-
-## Website
-
-The marketing site lives in `website/` and is built with Vite + React + TypeScript for static hosting on Cloudflare Pages.
-
+**Website local dev:**
 ```bash
 cd website
 npm install
-npm run dev      # Start local dev server
-npm run build    # Build static output into website/dist/
+npm run dev    # http://localhost:5173
+npm run build  # Static output in website/dist/
 ```
 
-**Cloudflare Pages settings:**
-- **Root directory:** `website`
-- **Build command:** `npm run build`
-- **Build output directory:** `dist`
+**Build options (`macos/scripts/build_app.sh`):** `--universal`, `--dmg`, `--debug`, `--install`, `--run`, `--sign "<identity>"`, `--adhoc`.
 
-## Permissions Setup
+</details>
 
-1. **Accessibility (Required)** — On first launch, click **Grant…** in the sidebar banner or **Settings → Permissions & About**, and enable **SpaceRail** in **System Settings → Privacy & Security → Accessibility** (on macOS 27, look under **Device Control / System & App Protection Override**).
-   > Certificate-signed local builds keep Accessibility permission across rebuilds. Ad-hoc signed builds change code signature on every rebuild, so macOS may ask you to toggle permission off and back on once after replacing `/Applications/SpaceRail.app`.
-2. **Screen Recording (Optional)** — Only needed if you enable **Show live window preview thumbnails** in **Settings → Appearance** (also provides instant window titles on unvisited Spaces).
+## Feedback & Contact
+
+- **Feature requests & bugs:** Open an issue on [GitHub Issues](https://github.com/Shubham-kumar799/SpaceRail/issues).
+- **Direct email:** [skumar799874@gmail.com](mailto:skumar799874@gmail.com?subject=SpaceRail%3A%20Feature%20Request)
 
 ## License
 

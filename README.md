@@ -4,7 +4,7 @@
 
 # SpaceRail
 
-**Keep every window on a quiet rail.**
+**Keep your workspaces, organized.**
 
 A lightweight, native macOS sidebar that gathers every open window across all your Spaces and full-screen apps into tidy project shelves — fast, private, and free.
 
@@ -17,7 +17,7 @@ A lightweight, native macOS sidebar that gathers every open window across all yo
 
 <br />
 
-<img src="website/public/og-image.png" width="820" alt="SpaceRail preview banner" />
+<img src="docs/screenshot.jpg" width="860" alt="SpaceRail running on macOS" />
 
 </div>
 

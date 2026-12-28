@@ -156,7 +156,7 @@ function App() {
                 <span className="ed-kicker-dot" aria-hidden="true" />
                 <span>00 / MACOS WINDOW &amp; SHELF RAIL</span>
               </div>
-              <h1>Keep every window on a quiet rail.</h1>
+              <h1>Keep your workspaces, organized.</h1>
             </div>
 
             <div className="ed-hero-right">
